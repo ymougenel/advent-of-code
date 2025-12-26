@@ -29,11 +29,38 @@ def solve_part2(tiles_pos):
             tile2 = tiles_pos[k2]
             area = abs(tiles_pos[k1][0] - tiles_pos[k2][0] + 1) * abs(tiles_pos[k1][1] - tiles_pos[k2][1] + 1)
             if area >= max_area:
-                if [tile1[0], tile2[1]] in tiles_pos or [tile2[0], tile1[1]] in tiles_pos:
+                corner1 = [tile1[0], tile2[1]]
+                corner2 = [tile2[0], tile1[1]]
+                if is_in_tiles(corner1, tiles_pos) and is_in_tiles(corner2, tiles_pos):
                     max_area = area
-                    print(tiles_pos[k1], tiles_pos[k2], area)
+                    # print(tiles_pos[k1], tiles_pos[k2], area)
 
     return max_area
+
+    
+
+
+def is_in_tiles(pos, tiles_pos):
+    if pos in tiles_pos: return True
+    i_pos, j_pos = pos[0], pos[1]
+    k = 0
+    upper_left_found = False
+    upper_right_found = False
+    under_left_found = False
+    under_right_found = False
+    while k < len(tiles_pos) and not (
+            upper_right_found and upper_left_found and under_right_found and under_left_found):
+        i_comp, j_comp = tiles_pos[k]
+        if i_pos >= i_comp and j_pos >= j_comp:
+            under_right_found = True
+        elif i_pos >= i_comp and j_pos <= j_comp:
+            under_left_found = True
+        elif i_pos <= i_comp and j_pos >= j_comp:
+            upper_right_found = True
+        elif i_pos <= i_comp and j_pos <= j_comp:
+            upper_left_found = True
+        k += 1
+    return upper_right_found and upper_left_found and under_right_found and under_left_found
 
 
 if __name__ == '__main__':
