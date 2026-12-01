@@ -9,7 +9,7 @@ def read_file(file_name):
 def parse_line(line):
     return re.compile(r'\d+').findall(line)
 
-def solve_part1(data):
+def get_occurences_as_list(data):
     occurences = {}
     for d in data:
         if d in occurences:
@@ -18,13 +18,21 @@ def solve_part1(data):
             occurences[d] = 1
     # Convert dict into list
     occurences = [(k,v) for k,v in occurences.items()]
+    return occurences
+
+def solve_part1(data):
+    occurences = get_occurences_as_list(data)
     # Sort from value count
     occurences= sorted(occurences, key=lambda x: x[1],reverse=True)
 
     return occurences[0][0] * occurences[1][0] * occurences[2][0]
 
 def solve_part2(data):
-    return data
+    occurences = get_occurences_as_list(data)
+    # Sort from value count
+    occurences= sorted(occurences, key=lambda x: x[1],reverse=False)
+
+    return occurences[0][0] * occurences[1][0] * occurences[2][0]
 
 if __name__ == '__main__':
 
