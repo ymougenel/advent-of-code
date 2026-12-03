@@ -21,14 +21,34 @@ def solve_part1(map):
     return len(square_count)
 
 
-def solve_part2(data):
-    return data
+def solve_part2(map):
+    square_positions = []
+    N= len(map)
+    trees_positions = []
+    for i in range(N):
+        for j in range(N):
+            if map[i][j]=="#":
+                trees_positions.append((i,j))
+
+    for k1 in range(len(trees_positions)):
+        A_position = trees_positions[k1]
+        for k2 in range(k1+1,len(trees_positions)):
+            B_position = trees_positions[k2]
+            if B_position[1]> A_position[1] and B_position[0] >= A_position[0]:
+                # Calculate translation vector (u,v)=B-A
+                u,v = (B_position[0]-A_position[0], B_position[1]- A_position[1])
+                # Applies rotation twice and check if matches trees
+                if (B_position[0]+v, B_position[1]-u) in trees_positions and (A_position[0]+v,A_position[1]-u) in trees_positions:
+                    # Save new square position
+                    square_positions.append((A_position,B_position,(B_position[0]+v, B_position[1]-u),(A_position[0]+v,A_position[1]-u)))
+    return len(square_positions)
 
 if __name__ == '__main__':
 
     # Parse input file
     data = read_file("inputs/example1.txt")
-    # data = read_file("inputs/example2.txt")
+    data = read_file("inputs/example2.txt")
+    data = read_file("inputs/example3.txt")
     data = read_file("inputs/input.txt")
 
     # Part 1
